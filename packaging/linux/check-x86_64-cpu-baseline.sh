@@ -47,7 +47,7 @@ fi
 if [[ -n "${scan}" ]]; then
   echo "AVX/VEX instructions found in OPENSSL_cpuid_setup of ${BINARY}:" >&2
   echo "${scan}" >&2
-  echo "Rebuild with CFLAGS=-march=x86-64-v2 so the agent stays more compatible." >&2
+  echo "Rebuild with the x86-64-v2 CFLAGS baseline so the agent stays more compatible." >&2
   exit 1
 fi
 

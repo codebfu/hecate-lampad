@@ -3,9 +3,10 @@
 # in ring's OPENSSL_cpuid_setup, which runs before runtime feature detection.
 #
 # Target-specific variables keep macOS aarch64 and other non-Linux builds
-# unaffected. The Linux baseline is x86-64-v2.
+# unaffected. The Linux baseline is x86-64-v2, expressed with flags that
+# GCC 8 (Rocky Linux 8 RPM builds) accepts. -march=x86-64-v2 requires GCC 11+.
 [env]
-CFLAGS_x86_64_unknown_linux_gnu = "-march=x86-64-v2 -mtune=generic"
-CXXFLAGS_x86_64_unknown_linux_gnu = "-march=x86-64-v2 -mtune=generic"
-CFLAGS_x86_64_unknown_linux_musl = "-march=x86-64-v2 -mtune=generic"
-CXXFLAGS_x86_64_unknown_linux_musl = "-march=x86-64-v2 -mtune=generic"
+CFLAGS_x86_64_unknown_linux_gnu = "-march=x86-64 -mtune=generic -mcx16 -msahf -mpopcnt -msse3 -mssse3 -msse4.1 -msse4.2"
+CXXFLAGS_x86_64_unknown_linux_gnu = "-march=x86-64 -mtune=generic -mcx16 -msahf -mpopcnt -msse3 -mssse3 -msse4.1 -msse4.2"
+CFLAGS_x86_64_unknown_linux_musl = "-march=x86-64 -mtune=generic -mcx16 -msahf -mpopcnt -msse3 -mssse3 -msse4.1 -msse4.2"
+CXXFLAGS_x86_64_unknown_linux_musl = "-march=x86-64 -mtune=generic -mcx16 -msahf -mpopcnt -msse3 -mssse3 -msse4.1 -msse4.2"

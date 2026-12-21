@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.13 — 2026-12-21
+
+- Make the Linux agent more compatible with a wider range of x86_64 CPUs, including RPM builds.
+
 ## 1.0.12 — 2026-12-21
 
 - Make the Linux agent more compatible with a wider range of x86_64 CPUs.
