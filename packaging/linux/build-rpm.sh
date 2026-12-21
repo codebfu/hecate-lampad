@@ -29,6 +29,7 @@ if [[ ! -x "${BINARY}" ]]; then
   cargo build --release
   BINARY="${TARGET_DIR}/release/hecate-lampad"
 fi
+bash packaging/linux/check-x86_64-cpu-baseline.sh "${BINARY}"
 
 if ! command -v rpmbuild >/dev/null 2>&1; then
   echo "rpmbuild not found; install the rpm package" >&2

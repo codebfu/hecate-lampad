@@ -1,0 +1,11 @@
+# C/C++ code, including ring, must stay compatible with a wider range of
+# x86_64 CPUs. Newer host compilers may otherwise emit AVX/VEX instructions
+# in ring's OPENSSL_cpuid_setup, which runs before runtime feature detection.
+#
+# Target-specific variables keep macOS aarch64 and other non-Linux builds
+# unaffected. The Linux baseline is x86-64-v2.
+[env]
+CFLAGS_x86_64_unknown_linux_gnu = "-march=x86-64-v2 -mtune=generic"
+CXXFLAGS_x86_64_unknown_linux_gnu = "-march=x86-64-v2 -mtune=generic"
+CFLAGS_x86_64_unknown_linux_musl = "-march=x86-64-v2 -mtune=generic"
+CXXFLAGS_x86_64_unknown_linux_musl = "-march=x86-64-v2 -mtune=generic"

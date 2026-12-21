@@ -28,3 +28,9 @@ jobs:
 
       - name: Run tests
         run: cargo test --locked
+
+      - name: Build release binary
+        run: cargo build --release --locked
+
+      - name: Check x86_64 CPU baseline
+        run: bash packaging/linux/check-x86_64-cpu-baseline.sh target/release/hecate-lampad
