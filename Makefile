@@ -21,6 +21,7 @@ prerequisites:
 
 build: prerequisites
 	cargo build --release
+	bash packaging/linux/check-x86_64-cpu-baseline.sh target/release/hecate-lampad
 
 test: prerequisites
 	cargo test

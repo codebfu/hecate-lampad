@@ -17,6 +17,7 @@ SUDOERS_SRC="${ROOT}/packaging/sudoers/hecate-lampad"
 trap 'rm -rf "${WORK}"' EXIT
 
 cargo build --release
+bash packaging/linux/check-x86_64-cpu-baseline.sh "${BINARY}"
 
 # Version is taken from Cargo.toml / VERSION env.
 rm -rf "${DIST}"/*.deb "${DIST}"/*.sha256
